@@ -35,32 +35,32 @@ def deal_one_five_card_hand():
     return set(deck[:5])
 
 
-def deal_game(number_of_hands, cards_per_hand):
+def deal(number_of_hands, cards_per_hand):
    if not isinstance(number_of_hands, int) or isinstance(number_of_hands, bool):
         raise TypeError("number_of_hands must be an integer")
 
-    if not isinstance(cards_per_hand, int) or isinstance(cards_per_hand, bool):
+   if not isinstance(cards_per_hand, int) or isinstance(cards_per_hand, bool):
         raise TypeError("cards_per_hand must be an integer")
 
-    if number_of_hands < 1 or cards_per_hand < 1:
+   if number_of_hands < 1 or cards_per_hand < 1:
         raise ValueError("Both numbers must be positive")
 
-    if number_of_hands * cards_per_hand > 52:
+   if number_of_hands * cards_per_hand > 52:
         raise ValueError("Not enough cards in the deck")
 
-    deck = shuffled_deck()
-    hands = []
+   deck = shuffled_deck()
+   hands = []
 
-    for i in range(number_of_hands):
+   for i in range(number_of_hands):
         start = i * cards_per_hand
         end = start + cards_per_hand
         hand = set(deck[start:end])
         hands.append(hand)
 
-    return hands
+   return hands
 
 
-def poker_classn(hand):
+def poker_classification(hand):
     if not isinstance(hand, set):
         raise TypeError("hand must be a set")
 

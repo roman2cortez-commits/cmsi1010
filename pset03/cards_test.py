@@ -1,7 +1,8 @@
 import pytest
 from cards import (
-    Card, standard_deck, shuffled_deck, deal_one_five_card_hand,
-    deal, poker_classification)
+    Card, standard_deck, shuffled_deck, deal_one_five_card_hand, deal,poker_classification)
+
+#  deal, poker_classification
 
 
 def make_card(description):
