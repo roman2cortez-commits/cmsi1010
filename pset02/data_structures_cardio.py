@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 def third_element(t):
     """
     If t is a tuple with at least three elements, return the third
@@ -105,19 +108,13 @@ def most_frequent_value_or_values(d):
     """
     if not isinstance(d, dict):
         raise TypeError("d must be a dictionary")
-    if len(d) == 0:
+    if not d:
         return set()
     # Count how many times each value shows up
-    counts = {}
-    for value in d.values():
-        counts[value] = counts.get(value, 0) + 1
+    counts = Counter(d.values())
     # Keep every value tied for the highest count
     highest = max(counts.values())
-    winners = set()
-    for value, count in counts.items():
-        if count == highest:
-            winners.add(value)
-    return winners
+    return {value for value, count in counts.items() if count == highest}
 
 
 def key_is_in_both_dictionaries(d1, d2, key):
@@ -144,10 +141,7 @@ def word_frequencies(s):
     """
     if not isinstance(s, str):
         raise TypeError("s must be a string")
-    counts = {}
-    for word in s.split():
-        counts[word] = counts.get(word, 0) + 1
-    return counts
+    return dict(Counter(s.split()))
 
 
 def _assert_raises(exception_type, func, *args):

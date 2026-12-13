@@ -68,7 +68,14 @@ def fill_in(template_text):
             name = word[1:].rstrip(".,!?;")
             ending = word[1 + len(name):]
             description = name.replace("_", " ")
-            finished_words.append(ask_for_word(description) + ending)
+            answer = ask_for_word(description)
+            # Fix "a"/"an" right before the blank so it matches the answer
+            if finished_words and finished_words[-1].lower() in ("a", "an"):
+                article = "an" if answer[0].lower() in "aeiou" else "a"
+                if finished_words[-1][0].isupper():
+                    article = article.capitalize()
+                finished_words[-1] = article
+            finished_words.append(answer + ending)
         else:
             finished_words.append(word)
     return " ".join(finished_words)
