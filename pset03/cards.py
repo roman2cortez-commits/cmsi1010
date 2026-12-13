@@ -36,28 +36,21 @@ def deal_one_five_card_hand():
 
 
 def deal(number_of_hands, cards_per_hand):
-   if not isinstance(number_of_hands, int) or isinstance(number_of_hands, bool):
+    if not isinstance(number_of_hands, int) or isinstance(number_of_hands, bool):
         raise TypeError("number_of_hands must be an integer")
-
-   if not isinstance(cards_per_hand, int) or isinstance(cards_per_hand, bool):
+    if not isinstance(cards_per_hand, int) or isinstance(cards_per_hand, bool):
         raise TypeError("cards_per_hand must be an integer")
-
-   if number_of_hands < 1 or cards_per_hand < 1:
+    if number_of_hands < 1 or cards_per_hand < 1:
         raise ValueError("Both numbers must be positive")
-
-   if number_of_hands * cards_per_hand > 52:
+    if number_of_hands * cards_per_hand > 52:
         raise ValueError("Not enough cards in the deck")
 
-   deck = shuffled_deck()
-   hands = []
-
-   for i in range(number_of_hands):
+    deck = shuffled_deck()
+    hands = []
+    for i in range(number_of_hands):
         start = i * cards_per_hand
-        end = start + cards_per_hand
-        hand = set(deck[start:end])
-        hands.append(hand)
-
-   return hands
+        hands.append(set(deck[start:start + cards_per_hand]))
+    return hands
 
 
 def poker_classification(hand):
@@ -72,26 +65,21 @@ def poker_classification(hand):
             raise TypeError("hand must contain Card objects")
 
     ranks = [card.rank for card in hand]
-    suits = [card.suit for card in hand]
+    suits = {card.suit for card in hand}
 
     rank_counts = {}
-
     for rank in ranks:
         rank_counts[rank] = rank_counts.get(rank, 0) + 1
-
     counts = sorted(rank_counts.values(), reverse=True)
 
-    is_flush = len(set(suits)) == 1
+    is_flush = len(suits) == 1
 
+    # Aces count low (A-2-3-4-5) or high (10-J-Q-K-A)
     sorted_ranks = sorted(ranks)
-
-    is_straight = (
-        len(set(ranks)) == 5 and
+    is_straight = len(rank_counts) == 5 and (
         sorted_ranks[-1] - sorted_ranks[0] == 4
+        or set(ranks) == {1, 10, 11, 12, 13}
     )
-
-    if set(ranks) == {1, 2, 3, 4, 5}:
-        is_straight = True
 
     if is_flush and set(ranks) == {1, 10, 11, 12, 13}:
         return "Royal Flush"
